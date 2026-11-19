@@ -2,7 +2,6 @@ require "nvchad.options"
 
 local o = vim.o
 
-o.writebackup = false
 o.mouse = ""
 o.relativenumber = true
 o.scrolloff = 8
