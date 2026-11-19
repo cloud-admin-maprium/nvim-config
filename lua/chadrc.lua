@@ -10,16 +10,11 @@ M.base46 = {
 
   hl_override = {
     LineNr = { fg = "#565f89" },
-    -- 	Comment = { italic = true },
-    -- 	["@comment"] = { italic = true },
-    -- },
   },
+}
 
-  -- M.nvdash = { load_on_startup = true }
-  -- M.ui = {
-  --       tabufline = {
-  --          lazyload = false
-  --      }
+M.mason = {
+  pkgs = { "codelldb", "debugpy", "stylua" },
 }
 
 return M

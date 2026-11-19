@@ -1,16 +1,9 @@
 return {
-  "williamboman/mason-lspconfig.nvim",
+  "mason-org/mason-lspconfig.nvim",
   event = "VeryLazy",
-  dependencies = {
-    {
-      "williamboman/mason.nvim",
-      opts = {
-        ensure_installed = { "codelldb", "stylua" },
-      },
-    },
-  },
+  dependencies = { "mason-org/mason.nvim" },
   opts = {
-    -- LSP servers only; mason-lspconfig rejects non-lspconfig names.
+    automatic_enable = false,
     ensure_installed = {
       "clangd",
       "zls",

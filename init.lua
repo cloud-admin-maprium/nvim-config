@@ -33,29 +33,7 @@ dofile(vim.g.base46_cache .. "statusline")
 
 require "options"
 require "nvchad.autocmds"
-require "configs.lspconfig"
 
 vim.schedule(function()
   require "mappings"
 end)
-
-vim.opt.foldmethod = "expr"
-vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-vim.opt.foldcolumn = "1"
-vim.opt.foldlevel = 99
-vim.opt.foldlevelstart = 99
-
--- Clear nvim logs on startup
-vim.api.nvim_create_autocmd("VimEnter", {
-  callback = function()
-    local log_dir = vim.fn.stdpath "state"
-    local logs = { "lsp.log", "luasnip.log", "mason.log", "nvim.log" }
-    for _, log in ipairs(logs) do
-      local f = io.open(log_dir .. "/" .. log, "w")
-      if f then
-        f:close()
-      end
-    end
-  end,
-  once = true,
-})

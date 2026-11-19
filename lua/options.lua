@@ -1,22 +1,14 @@
 require "nvchad.options"
 
--- add yours here!
-vim.opt.backup = false
-vim.opt.writebackup = false
+local o = vim.o
 
-vim.opt.clipboard = "unnamedplus"
-vim.opt.ignorecase = true
-vim.opt.mouse = ""
-vim.opt.number = true
-vim.opt.relativenumber = true
-vim.opt.scrolloff = 8
-vim.opt.signcolumn = "yes"
-vim.opt.smartcase = true
-vim.opt.splitbelow = true
-vim.opt.splitright = true
-vim.opt.termguicolors = true
-vim.opt.undofile = false
-vim.opt.updatetime = 250
+o.writebackup = false
+o.mouse = ""
+o.relativenumber = true
+o.scrolloff = 8
 
--- local o = vim.o
--- o.cursorlineopt ='both' -- to enable cursorline!
+o.foldmethod = "expr"
+o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+o.foldcolumn = "1"
+o.foldlevel = 99
+o.foldlevelstart = 99

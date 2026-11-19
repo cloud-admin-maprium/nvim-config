@@ -6,16 +6,13 @@ map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
 
 map("n", "<leader>n", function()
-  local wo = vim.wo
-  wo.number = not wo.number
-  wo.relativenumber = wo.number and true or false
+  vim.wo.number = not vim.wo.number
+  vim.wo.relativenumber = vim.wo.number
 end, { desc = "Toggle line numbers" })
 
 map("n", "<leader>sp", function()
-  vim.opt.spell = not vim.opt.spell
-  if vim.opt.spell:get() then
-    vim.opt.spelllang = "en_gb"
-  end
+  vim.wo.spell = not vim.wo.spell
+  vim.bo.spelllang = "en_gb"
 end, { desc = "Toggle spell check" })
 
 map("n", "<leader>tz", "<cmd>!zig test %<CR>", { desc = "Zig test current file" })

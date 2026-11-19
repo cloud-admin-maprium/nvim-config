@@ -6,6 +6,13 @@ return {
   },
 
   {
+    "neovim/nvim-lspconfig",
+    config = function()
+      require "configs.lspconfig"
+    end,
+  },
+
+  {
     "mrcjkb/rustaceanvim",
     version = "^6",
     lazy = false,
@@ -30,17 +37,26 @@ return {
     "nvim-treesitter/nvim-treesitter",
     opts = {
       ensure_installed = {
-        "zig",
+        "bash",
         "c",
         "cpp",
-        "rust",
+        "css",
+        "hcl",
+        "html",
+        "json",
         "lua",
+        "luadoc",
+        "markdown",
+        "markdown_inline",
+        "printf",
+        "python",
+        "rust",
+        "terraform",
+        "toml",
         "vim",
         "vimdoc",
-        "html",
-        "css",
-        "terraform",
-        "hcl",
+        "yaml",
+        "zig",
       },
     },
   },
